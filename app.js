@@ -84,14 +84,16 @@
       .sort(function (a, b) { return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.time || "99").localeCompare(b.time || "99"); });
     var trwa = all.filter(function (e) { return e.endDate && e.endDate >= t.d && (!e.date || e.date < t.d); }).length;
     var h = '<div class="miasta" role="group" aria-label="Miasto">' + [["", "Oba"], ["slupsk", "Słupsk"], ["ustka", "Ustka"]].map(function (m) { return '<button type="button" data-m="' + m[0] + '" aria-pressed="' + (miasto === m[0]) + '">' + m[1] + "</button>"; }).join("") + "</div>";
-    if (l.length && l[0].date !== t.d) h += "<p>Na dziś nie ma już nic na liście. Najbliższe:</p>";
+    var pusto = !l.length || l[0].date !== t.d;
+    if (pusto && trwa) h += '<p><a target="_blank" rel="noopener" href="' + ADR.wydarzenia + '#odkrywaj"><b>Dziś trwają wystawy i cykle: ' + trwa + "</b></a></p>";
     if (!l.length) h += "<p>Nie ma teraz nadchodzących wydarzeń na liście.</p>";
+    else if (pusto) h += trwa ? "<p>Najbliższe wydarzenia:</p>" : "<p>Na dziś nie ma już nic na liście. Najbliższe:</p>";
     var dn = "";
     h += '<div class="wyd">' + l.slice(0, 4).map(function (e) {
       var n = e.date !== dn ? "<h3" + (dn ? ' style="margin-top:12px"' : "") + ">" + dzien(e.date) + "</h3>" : ""; dn = e.date;
       return n + '<a target="_blank" rel="noopener" href="' + ADR.wydarzenia + "#e=" + encodeURIComponent(e.id) + '"><b>' + esc(e.time || "–") + "</b><span><strong>" + esc(e.title) + "</strong><span>" + esc(e.place) + ", " + (e.city === "ustka" ? "Ustka" : "Słupsk") + "</span></span></a>";
     }).join("") + "</div>";
-    if (trwa) h += '<p class="cicho">Trwające wystawy i cykle: ' + trwa + ".</p>";
+    if (trwa && !pusto) h += '<p class="cicho">Trwające wystawy i cykle: ' + trwa + ".</p>";
     $("wydarzenia").innerHTML = h + info + btn(ADR.wydarzenia, "Wszystkie wydarzenia");
     $("wydarzenia").querySelector(".miasta").onclick = function (e) {
       var b = e.target.closest("button"); if (!b) return; miasto = b.dataset.m; pam("portal_miasto", miasto); wydarzenia(info);
