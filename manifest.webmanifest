@@ -1,0 +1,2 @@
+{"name":"Portal Słupsk i Ustka","short_name":"Słupsk i Ustka","lang":"pl","start_url":"./","scope":"./","display":"standalone","background_color":"#06405f","theme_color":"#06405f",
+"icons":[{"src":"ikona-192.png","sizes":"192x192","type":"image/png"},{"src":"ikona-512.png","sizes":"512x512","type":"image/png"},{"src":"ikona-maskable-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}

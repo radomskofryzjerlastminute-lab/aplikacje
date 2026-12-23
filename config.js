@@ -1,0 +1,14 @@
+// Ustawienia portalu. Portal tylko CZYTA dane z trzech aplikacji i niczego w nich nie zmienia.
+window.PORTAL = {
+  dane: {
+    smieci: "https://smieci.naszlastminute.pl/dane.json",
+    wydarzenia: "https://wydarzenia.naszlastminute.pl/events.json",
+    terminy: "https://naszlastminute.pl/terminy.json"
+  },
+  // Lista „Wszystkie aplikacje”. Nowa aplikacja = nowy wpis (ikona to plik w tym samym folderze).
+  aplikacje: [
+    { nazwa: "Kiedy wywóz?", opis: "Terminy wywozu śmieci i przypomnienia", adres: "https://smieci.naszlastminute.pl/", ikona: "app-smieci.svg" },
+    { nazwa: "Wydarzenia", opis: "Koncerty, teatr, kino, wystawy", adres: "https://wydarzenia.naszlastminute.pl/", ikona: "app-wydarzenia.svg" },
+    { nazwa: "Nasz Last Minute", opis: "Wolne terminy w salonach i gabinetach", adres: "https://naszlastminute.pl/", ikona: "app-terminy.svg" }
+  ]
+};

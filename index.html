@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Portal Słupsk i Ustka</title>
+<meta name="claude:search" content="Portal dla mieszkańców Słupska, Ustki i okolic. Na jednym ekranie pokazuje najbliższy wywóz śmieci dla wybranego adresu, wydarzenia i wolne terminy w salonach, a każda część otwiera osobną aplikację. Granatowo-żółty wygląd z latarnią morską i falami.">
+<meta name="description" content="Najbliższy wywóz śmieci, wydarzenia i wolne terminy w salonach. Słupsk, Ustka i okolice na jednym ekranie.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06405f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<header>
+  <svg class="scena" viewBox="0 0 1200 400" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="niebo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06405f"/><stop offset=".62" stop-color="#0b7285"/><stop offset="1" stop-color="#ffc33d"/></linearGradient>
+      <linearGradient id="swiatlo" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+    </defs>
+    <rect width="1200" height="400" fill="url(#niebo)"/>
+    <circle cx="880" cy="312" r="58" fill="#ffe08a"/>
+    <path d="M1046 118 520 40v120z" fill="url(#swiatlo)"/>
+    <path d="M0 322q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V400H0z" fill="#12a5b5"/>
+    <path d="M920 400c30-52 90-70 150-70s100 12 130 26v44z" fill="#04293d"/>
+    <path d="m1034 336 10-190h36l10 190z" fill="#fff"/>
+    <path d="m1039.300 236 2.500-46h40.400l2.500 46zM1034 336l2.700-50h50.600l2.700 50z" fill="#d9482b"/>
+    <path d="M1034 134h56v12h-56z" fill="#04293d"/><path d="M1045 104h34v30h-34z" fill="#ffe9a8"/><path d="m1040 104 22-22 22 22z" fill="#d9482b"/>
+    <path d="M-50 352q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V400H-50z" fill="#0b7285"/>
+    <path d="M0 378q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V400H0z" fill="#06405f"/>
+  </svg>
+  <div class="tytul"><h1>Portal Słupsk i&nbsp;Ustka</h1><p id="data"></p></div>
+</header>
+<main>
+  <noscript><p>Do działania portalu potrzebny jest włączony JavaScript.</p></noscript>
+  <div class="karty">
+    <section aria-labelledby="h1s"><div class="gl"><img src="app-smieci.svg" alt="" width="44" height="44"><h2 id="h1s">Wywóz śmieci</h2></div><div id="smieci" aria-live="polite"><p class="cicho">Wczytuję…</p></div></section>
+    <section aria-labelledby="h2s"><div class="gl"><img src="app-wydarzenia.svg" alt="" width="44" height="44"><h2 id="h2s">Wydarzenia</h2></div><div id="wydarzenia"><p class="cicho">Wczytuję…</p></div></section>
+    <section aria-labelledby="h3s"><div class="gl"><img src="app-terminy.svg" alt="" width="44" height="44"><h2 id="h3s">Wolne terminy</h2></div><div id="terminy"><p class="cicho">Wczytuję…</p></div></section>
+  </div>
+  <h2 class="wsz">Wszystkie aplikacje</h2>
+  <ul id="lista"></ul>
+  <details id="instal"><summary>Dodaj portal do ekranu telefonu</summary>
+    <p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p>
+    <p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p></details>
+</main>
+<footer><p>Nasz Last Minute · kontakt@naszlastminute.pl</p><p>Wybrany adres zostaje tylko w tym telefonie.</p></footer>
+<script src="config.js?v=1"></script>
+<script src="app.js?v=1"></script>
+</body>
+</html>
