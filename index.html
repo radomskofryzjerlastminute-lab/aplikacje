@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Portal Słupsk i Ustka</title>
-<meta name="claude:search" content="Portal dla mieszkańców Słupska, Ustki i okolic. Na jednym ekranie pokazuje najbliższy wywóz śmieci dla wybranego adresu, wydarzenia i wolne terminy w salonach, a każda część otwiera osobną aplikację. Granatowo-żółty wygląd z latarnią morską i falami.">
-<meta name="description" content="Najbliższy wywóz śmieci, wydarzenia i wolne terminy w salonach. Słupsk, Ustka i okolice na jednym ekranie.">
+<meta name="claude:search" content="Portal dla mieszkańców Słupska, Ustki i okolic. Na jednym ekranie pokazuje najbliższy wywóz śmieci dla wybranego adresu, odjazdy między Słupskiem a Ustką, wydarzenia i wolne terminy w salonach, a każda część otwiera osobną aplikację. Granatowo-żółty wygląd z latarnią morską i falami.">
+<meta name="description" content="Wywóz śmieci, odjazdy, wydarzenia i wolne terminy w salonach. Słupsk, Ustka i okolice na jednym ekranie.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#06405f">
 <link rel="manifest" href="manifest.webmanifest">
@@ -36,20 +36,12 @@
   <noscript><p>Do działania portalu potrzebny jest włączony JavaScript.</p></noscript>
   <div class="karty">
     <section aria-labelledby="h1s"><div class="gl"><img src="app-smieci.svg" alt="" width="44" height="44"><h2 id="h1s">Wywóz śmieci</h2></div><div id="smieci" aria-live="polite"><p class="cicho">Wczytuję…</p></div></section>
+    <section aria-labelledby="h4s"><div class="gl"><img src="app-odjazdy.svg" alt="" width="44" height="44"><h2 id="h4s">Słupsk–Ustka</h2></div><div id="odjazdy"><p class="cicho">Wczytuję…</p></div></section>
     <section aria-labelledby="h2s"><div class="gl"><img src="app-wydarzenia.svg" alt="" width="44" height="44"><h2 id="h2s">Wydarzenia</h2></div><div id="wydarzenia"><p class="cicho">Wczytuję…</p></div></section>
     <section aria-labelledby="h3s"><div class="gl"><img src="app-terminy.svg" alt="" width="44" height="44"><h2 id="h3s">Wolne terminy</h2></div><div id="terminy"><p class="cicho">Wczytuję…</p></div></section>
   </div>
   <h2 class="wsz">Wszystkie aplikacje</h2>
   <ul id="lista"></ul>
-  <section class="kawa" id="kawa" aria-labelledby="h4s">
-    <div>
-      <h2 id="h4s">☕ Postaw kawę</h2>
-      <p>Wszystkie aplikacje są darmowe i bez reklam. Robię je po godzinach dla mieszkańców. Jeśli Ci pomagają, postaw kawę. To daje energię na kolejne.</p>
-      <a class="btn" id="kawaBtn" href="https://buycoffee.to/kawadlalastminute" target="_blank" rel="noopener">Postaw kawę na buycoffee.to</a>
-      <p class="cicho">Albo zeskanuj kod telefonem.</p>
-    </div>
-    <img id="kawaQr" src="kawa-qr.png" alt="Kod QR: Postaw kawę" width="180" height="180" loading="lazy">
-  </section>
   <details id="instal"><summary>Dodaj portal do ekranu telefonu</summary>
     <p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p>
     <p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p></details>

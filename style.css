@@ -16,7 +16,7 @@ h1{font-size:clamp(32px,6vw,52px);line-height:1.08;max-width:9em;text-wrap:balan
 #data{margin-top:8px;font-size:17px}
 main{max-width:1180px;margin:auto;padding:20px 16px 32px}
 .karty{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:940px){.karty{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:760px){.karty{grid-template-columns:repeat(2,minmax(0,1fr))}}
 section{background:var(--karta);border-radius:22px;padding:18px;display:flex;flex-direction:column}
 section>div:last-child{display:flex;flex-direction:column;flex:1;gap:12px;align-items:stretch}
 .gl{display:flex;gap:12px;align-items:center;margin-bottom:14px}
@@ -49,5 +49,3 @@ input{width:100%;min-height:48px;font:500 16px Poppins,system-ui,sans-serif;colo
 details{margin-top:20px}summary{min-height:44px;display:list-item;padding:10px 0;font-weight:700;cursor:pointer}details p{margin-bottom:8px}
 footer{background:var(--gr);color:#fff;padding:22px 18px;text-align:center;font-size:14px}
 #lista img{flex:none}@media(max-width:700px){.scena path[fill="url(#swiatlo)"]{display:none}}
-.kawa{margin-top:28px;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
-.kawa>div:first-child{display:flex;flex-direction:column;flex:1 1 260px;gap:12px}.kawa .btn{margin-top:0}.kawa img{flex:none;border-radius:14px}

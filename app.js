@@ -1,9 +1,9 @@
-/* Portal Słupsk i Ustka: portal. Czyta publiczne pliki trzech aplikacji i odsyła do nich. */
+/* Portal Słupsk i Ustka: portal. Czyta publiczne pliki aplikacji i odsyła do nich. */
 (function () {
   "use strict";
   var CFG = window.PORTAL, D = {}, miasto = pam("portal_miasto") || "";
   var FR = { zmieszane: ["Zmieszane", "#374151"], plastik: ["Metale i tworzywa", "#8a5a00"], papier: ["Papier", "#2563eb"], szklo: ["Szkło", "#15803d"], bio: ["Bio", "#92400e"], tekstylia: ["Tekstylia", "#0e7490"], gabaryty: ["Gabaryty", "#b91c1c"], choinki: ["Choinki", "#7e22ce"] };
-  var ADR = { smieci: CFG.aplikacje[0].adres, wydarzenia: CFG.aplikacje[1].adres, terminy: CFG.aplikacje[2].adres };
+  var ADR = { smieci: CFG.aplikacje[0].adres, wydarzenia: CFG.aplikacje[1].adres, terminy: CFG.aplikacje[2].adres, odjazdy: CFG.aplikacje[3].adres };
 
   function $(i) { return document.getElementById(i); }
   function pam(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } return null; }
@@ -77,6 +77,19 @@
     };
   }
 
+  /* ---- odjazdy Słupsk–Ustka (godziny w minutach; 1441 = 00:01 po północy) ---- */
+  var kier = pam("portal_kier") === "us" ? "us" : "su";
+  function odjazdy(info) {
+    var t = teraz(), d = D.odjazdy, m = +t.g.slice(0, 2) * 60 + +t.g.slice(3), hm = function (x) { x %= 1440; return String(Math.floor(x / 60)).padStart(2, "0") + ":" + String(x % 60).padStart(2, "0"); };
+    var kursy = function (n) { var k = utc(t.d); k.setUTCDate(k.getUTCDate() + n); var y = d.typy[d.dni[k.toISOString().slice(0, 10)]]; return (y ? y[kier] : []).map(function (x) { return [x[0] + n * 1440, x[1] === null ? null : x[1] + n * 1440, x[2]]; }); };
+    var l = kursy(-1).concat(kursy(0), kursy(1)).filter(function (x) { return x[0] >= m; }).sort(function (a, b) { return a[0] - b[0]; }).slice(0, 4);
+    var h = '<div class="miasta" role="group" aria-label="Kierunek">' + [["su", "Do Ustki"], ["us", "Do Słupska"]].map(function (k) { return '<button type="button" data-k="' + k[0] + '" aria-pressed="' + (kier === k[0]) + '">' + k[1] + "</button>"; }).join("") + "</div>";
+    d.uwagi.forEach(function (u) { if (t.d >= u.od && t.d <= u.do) h += '<p class="uw">' + esc(u.t) + "</p>"; });
+    h += l.length ? '<div class="wyd">' + l.map(function (x) { var p = d.przew[x[2]], s = p[kier]; return '<a target="_blank" rel="noopener" href="' + ADR.odjazdy + "#ustka=" + kier + '"><b>' + hm(x[0]) + "</b><span><strong>" + (p.t === "pociag" ? "Pociąg " : "Autobus ") + esc(p.l + " " + p.n) + "</strong><span>" + (x[0] >= 1440 ? "w nocy lub jutro, " : "") + esc(s[0]) + (x[1] !== null ? ", na miejscu " + hm(x[1]) : "") + "</span></span></a>"; }).join("") + "</div>" : "<p>Nie mamy teraz rozkładu na ten dzień.</p>";
+    $("odjazdy").innerHTML = h + '<p class="cicho">Godziny z rozkładu, nie na żywo.</p>' + info + btn(ADR.odjazdy, "Wszystkie odjazdy i autobusy miejskie");
+    $("odjazdy").querySelector(".miasta").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; kier = b.dataset.k; pam("portal_kier", kier); odjazdy(info); $("odjazdy").querySelector('[data-k="' + kier + '"]').focus(); };
+  }
+
   /* ---- wydarzenia ---- */
   function wydarzenia(info) {
     var t = teraz(), all = D.wydarzenia.events.filter(function (e) { return !miasto || e.city === miasto; });
@@ -120,12 +133,13 @@
     $("data").textContent = dluga(teraz().d);
     // nie przerysowujemy śmieci, gdy ktoś właśnie wpisuje adres
     wczytaj("smieci", function (i) { if (!($("adres") && $("adres").value)) smieci(i); });
-    wczytaj("wydarzenia", wydarzenia); wczytaj("terminy", terminy);
+    wczytaj("odjazdy", odjazdy); wczytaj("wydarzenia", wydarzenia); wczytaj("terminy", terminy);
   }
   $("lista").innerHTML = CFG.aplikacje.map(function (a) { return '<li><a target="_blank" rel="noopener" href="' + esc(a.adres) + '"><img src="' + esc(a.ikona) + '" alt="" width="56" height="56"><span><b>' + esc(a.nazwa) + "</b><small>" + esc(a.opis) + "</small><small>" + esc(a.adres.replace(/^https:\/\/|\/$/g, "")) + "</small></span></a></li>"; }).join("");
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("instal").hidden = true;
   start();
   var ost = Date.now();
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - ost > 6e5) { ost = Date.now(); start(); } });
+  setInterval(function () { if (D.odjazdy && document.visibilityState === "visible" && !$("odjazdy").contains(document.activeElement)) odjazdy(""); }, 60000);
   if ("serviceWorker" in navigator && !window.PORTAL.podglad) navigator.serviceWorker.register("sw.js").catch(function () { });
 })();
