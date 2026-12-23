@@ -1,6 +1,6 @@
 // Praca offline. Po każdej zmianie plików podnieś numer w CACHE i ?v= w index.html.
-var CACHE = "portal-slupsk-ustka-v6";
-var PLIKI = ["./", "style.css?v=6", "config.js?v=6", "app.js?v=6", "manifest.webmanifest", "ikona.svg", "ikona-192.png", "kawa-qr.png", "app-smieci.svg", "app-wydarzenia.svg", "app-terminy.svg", "app-odjazdy.svg", "app-plaza.svg",
+var CACHE = "portal-slupsk-ustka-v7";
+var PLIKI = ["./", "style.css?v=7", "config.js?v=7", "app.js?v=7", "manifest.webmanifest", "ikona.svg", "ikona-192.png", "kawa-qr.png", "app-smieci.svg", "app-wydarzenia.svg", "app-terminy.svg", "app-odjazdy.svg", "app-plaza.svg",
   "font-poppins-latin-500.woff2", "font-poppins-latin-700.woff2", "font-poppins-latin-ext-500.woff2", "font-poppins-latin-ext-700.woff2"];
 self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PLIKI); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== CACHE; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });

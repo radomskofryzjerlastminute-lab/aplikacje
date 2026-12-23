@@ -53,3 +53,5 @@ footer{background:var(--gr);color:#fff;padding:22px 18px;text-align:center;font-
 .morze{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.morze b{display:block;font-size:20px;line-height:1.2}.morze li{font-size:14px;color:var(--mut)}.morze b{color:var(--ink)}
 .kawa{margin-top:28px;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
 .kawa>div:first-child{display:flex;flex-direction:column;flex:1 1 260px;gap:12px}.kawa .btn{margin-top:0}.kawa img{flex:none;border-radius:14px}
+
+footer .dane{margin-top:4px}footer .dane summary{font-weight:500}footer .dane a{color:inherit}
