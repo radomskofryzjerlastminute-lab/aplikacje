@@ -95,7 +95,7 @@
     var t = Date.now() / 1000, H = D.plaza.prog.h, i = 0; while (i < H.length - 1 && H[i + 1][0] <= t) i++;
     var x = H[i], l = function (v) { return v.toFixed(1).replace(".", ","); }, st = Math.round(x[1]) || 0;
     if (t - D.plaza.pobrano > 43200) { $("plaza").innerHTML = "<p>Nie mamy teraz świeżej prognozy.</p>" + btn(ADR.plaza, "Otwórz aplikację"); return; }
-    $("plaza").innerHTML = '<p class="duze">' + st + '°C<small>Ustka, prognoza na teraz</small></p><ul class="morze"><li><b>' + Math.round(x[3] * 3.6) + " km/h</b>wiatr</li><li><b>" + (x[10] === null ? "–" : l(x[10]) + " m") + "</b>fale</li><li><b>" + (x[11] === null ? "–" : Math.round(x[11]) + "°C") + '</b>woda</li></ul><p class="cicho">Ostrzeżenia są w aplikacji.</p>' + info + btn(ADR.plaza, "Ostrzeżenia i prognoza na tydzień");
+    $("plaza").innerHTML = '<p class="duze">' + st + '°C<small>Ustka, prognoza na teraz</small></p><ul class="morze"><li><b>' + Math.round(x[3] * 3.6) + " km/h</b>wiatr</li><li><b>" + (x[10] === null ? "–" : l(x[10]) + " m") + "</b>fale</li><li><b>" + (x[11] === null ? "–" : Math.round(x[11]) + "°C") + '</b>woda</li></ul><p class="cicho">Ostrzeżenia są w aplikacji.</p>' + info + '<button type="button" class="filmB" data-film>▶ Film: chodź na spacer</button>' + btn(ADR.plaza, "Ostrzeżenia i prognoza na tydzień");
   }
 
   /* ---- wydarzenia ---- */
@@ -150,4 +150,14 @@
   document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible" && Date.now() - ost > 6e5) { ost = Date.now(); start(); } });
   setInterval(function () { if (D.odjazdy && document.visibilityState === "visible" && !$("odjazdy").contains(document.activeElement)) odjazdy(""); }, 60000);
   if ("serviceWorker" in navigator && !window.PORTAL.podglad) navigator.serviceWorker.register("sw.js").catch(function () { });
+})();
+
+/* ---- film o spacerach: wczytuje się dopiero po naciśnięciu przycisku ---- */
+(function () {
+  var d = document.getElementById("film"), v = d.querySelector("video");
+  document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-film]")) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); var p = v.play(); if (p) p.catch(function () { }); }
+    else if (e.target === d || e.target.id === "filmX") { if (d.close) d.close(); else { d.removeAttribute("open"); v.pause(); } }
+  });
+  d.addEventListener("close", function () { v.pause(); });
 })();
