@@ -12,7 +12,7 @@ window.PORTAL = {
     { nazwa: "Kiedy wywóz?", opis: "Terminy wywozu śmieci i przypomnienia", adres: "https://smieci.naszlastminute.pl/", ikona: "app-smieci.svg" },
     { nazwa: "Wydarzenia", opis: "Koncerty, teatr, kino, wystawy", adres: "https://wydarzenia.naszlastminute.pl/", ikona: "app-wydarzenia.svg" },
     { nazwa: "Nasz Last Minute", opis: "Wolne terminy w salonach i gabinetach", adres: "https://naszlastminute.pl/", ikona: "app-terminy.svg" },
-    { nazwa: "Kiedy odjazd?", opis: "Rozkład autobusów i pociągów", adres: "https://rozklad.naszlastminute.pl/", ikona: "app-odjazdy.svg" },
+    { nazwa: "Kiedy odjazd?", opis: "Dojazd pod adres, odjazdy i mapa", adres: "https://rozklad.naszlastminute.pl/", ikona: "app-odjazdy.svg" },
     { nazwa: "Plaża dziś", opis: "Pogoda, fale i woda w Ustce", adres: "https://plaza.naszlastminute.pl/", ikona: "app-plaza.svg" }
   ]
 };

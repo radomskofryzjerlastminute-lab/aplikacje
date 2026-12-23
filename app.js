@@ -86,7 +86,7 @@
     var h = '<div class="miasta" role="group" aria-label="Kierunek">' + [["su", "Do Ustki"], ["us", "Do Słupska"]].map(function (k) { return '<button type="button" data-k="' + k[0] + '" aria-pressed="' + (kier === k[0]) + '">' + k[1] + "</button>"; }).join("") + "</div>";
     d.uwagi.forEach(function (u) { if (t.d >= u.od && t.d <= u.do) h += '<p class="uw">' + esc(u.t) + "</p>"; });
     h += l.length ? '<div class="wyd">' + l.map(function (x) { var p = d.przew[x[2]], s = p[kier]; return '<a target="_blank" rel="noopener" href="' + ADR.odjazdy + "#ustka=" + kier + '"><b>' + hm(x[0]) + "</b><span><strong>" + (p.t === "pociag" ? "Pociąg " : "Autobus ") + esc(p.l + " " + p.n) + "</strong><span>" + (x[0] >= 1440 ? "w nocy lub jutro, " : "") + esc(s[0]) + (x[1] !== null ? ", na miejscu " + hm(x[1]) : "") + "</span></span></a>"; }).join("") + "</div>" : "<p>Nie mamy teraz rozkładu na ten dzień.</p>";
-    $("odjazdy").innerHTML = h + '<p class="cicho">Godziny z rozkładu, nie na żywo.</p>' + info + btn(ADR.odjazdy, "Wszystkie odjazdy i autobusy miejskie");
+    $("odjazdy").innerHTML = h + '<p class="cicho">Godziny z rozkładu, nie na żywo.</p>' + info + '<button type="button" class="filmB" data-film="https://rozklad.naszlastminute.pl/film-odjazd">▶ Film: złap autobus</button>' + btn(ADR.odjazdy, "Sprawdź dojazd pod adres i wszystkie odjazdy");
     $("odjazdy").querySelector(".miasta").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; kier = b.dataset.k; pam("portal_kier", kier); odjazdy(info); $("odjazdy").querySelector('[data-k="' + kier + '"]').focus(); };
   }
 
@@ -95,7 +95,7 @@
     var t = Date.now() / 1000, H = D.plaza.prog.h, i = 0; while (i < H.length - 1 && H[i + 1][0] <= t) i++;
     var x = H[i], l = function (v) { return v.toFixed(1).replace(".", ","); }, st = Math.round(x[1]) || 0;
     if (t - D.plaza.pobrano > 43200) { $("plaza").innerHTML = "<p>Nie mamy teraz świeżej prognozy.</p>" + btn(ADR.plaza, "Otwórz aplikację"); return; }
-    $("plaza").innerHTML = '<p class="duze">' + st + '°C<small>Ustka, prognoza na teraz</small></p><ul class="morze"><li><b>' + Math.round(x[3] * 3.6) + " km/h</b>wiatr</li><li><b>" + (x[10] === null ? "–" : l(x[10]) + " m") + "</b>fale</li><li><b>" + (x[11] === null ? "–" : Math.round(x[11]) + "°C") + '</b>woda</li></ul><p class="cicho">Ostrzeżenia są w aplikacji.</p>' + info + '<button type="button" class="filmB" data-film>▶ Film: chodź na spacer</button>' + btn(ADR.plaza, "Ostrzeżenia i prognoza na tydzień");
+    $("plaza").innerHTML = '<p class="duze">' + st + '°C<small>Ustka, prognoza na teraz</small></p><ul class="morze"><li><b>' + Math.round(x[3] * 3.6) + " km/h</b>wiatr</li><li><b>" + (x[10] === null ? "–" : l(x[10]) + " m") + "</b>fale</li><li><b>" + (x[11] === null ? "–" : Math.round(x[11]) + "°C") + '</b>woda</li></ul><p class="cicho">Ostrzeżenia są w aplikacji.</p>' + info + '<button type="button" class="filmB" data-film="https://plaza.naszlastminute.pl/film-spacer">▶ Film: chodź na spacer</button>' + btn(ADR.plaza, "Ostrzeżenia i prognoza na tydzień");
   }
 
   /* ---- wydarzenia ---- */
@@ -156,7 +156,8 @@
 (function () {
   var d = document.getElementById("film"), v = d.querySelector("video");
   document.addEventListener("click", function (e) {
-    if (e.target.closest("[data-film]")) { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); var p = v.play(); if (p) p.catch(function () { }); }
+    var b = e.target.closest("[data-film]");
+    if (b) { var f = b.dataset.film; if (v.getAttribute("src") !== f + ".mp4") { v.poster = f + ".jpg"; v.src = f + ".mp4"; } if (d.showModal) d.showModal(); else d.setAttribute("open", ""); var p = v.play(); if (p) p.catch(function () { }); }
     else if (e.target === d || e.target.id === "filmX") { if (d.close) d.close(); else { d.removeAttribute("open"); v.pause(); } }
   });
   d.addEventListener("close", function () { v.pause(); });
