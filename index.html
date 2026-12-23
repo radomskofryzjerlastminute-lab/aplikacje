@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header>
@@ -41,12 +41,21 @@
   </div>
   <h2 class="wsz">Wszystkie aplikacje</h2>
   <ul id="lista"></ul>
+  <section class="kawa" id="kawa" aria-labelledby="h4s">
+    <div>
+      <h2 id="h4s">☕ Postaw kawę</h2>
+      <p>Wszystkie aplikacje są darmowe i bez reklam. Robię je po godzinach dla mieszkańców. Jeśli Ci pomagają, postaw kawę. To daje energię na kolejne.</p>
+      <a class="btn" id="kawaBtn" href="https://buycoffee.to/kawadlalastminute" target="_blank" rel="noopener">Postaw kawę na buycoffee.to</a>
+      <p class="cicho">Albo zeskanuj kod telefonem.</p>
+    </div>
+    <img id="kawaQr" src="kawa-qr.png" alt="Kod QR: Postaw kawę" width="180" height="180" loading="lazy">
+  </section>
   <details id="instal"><summary>Dodaj portal do ekranu telefonu</summary>
     <p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p>
     <p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p></details>
 </main>
 <footer><p>Nasz Last Minute · kontakt@naszlastminute.pl</p><p>Wybrany adres zostaje tylko w tym telefonie.</p></footer>
-<script src="config.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="config.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
