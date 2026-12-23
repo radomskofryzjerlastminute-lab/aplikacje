@@ -3,7 +3,7 @@
   "use strict";
   var CFG = window.PORTAL, D = {}, miasto = pam("portal_miasto") || "";
   var FR = { zmieszane: ["Zmieszane", "#374151"], plastik: ["Metale i tworzywa", "#8a5a00"], papier: ["Papier", "#2563eb"], szklo: ["Szkło", "#15803d"], bio: ["Bio", "#92400e"], tekstylia: ["Tekstylia", "#0e7490"], gabaryty: ["Gabaryty", "#b91c1c"], choinki: ["Choinki", "#7e22ce"] };
-  var ADR = { smieci: CFG.aplikacje[0].adres, wydarzenia: CFG.aplikacje[1].adres, terminy: CFG.aplikacje[2].adres, odjazdy: CFG.aplikacje[3].adres };
+  var ADR = { smieci: CFG.aplikacje[0].adres, wydarzenia: CFG.aplikacje[1].adres, terminy: CFG.aplikacje[2].adres, odjazdy: CFG.aplikacje[3].adres, plaza: CFG.aplikacje[4].adres };
 
   function $(i) { return document.getElementById(i); }
   function pam(k, v) { try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) { } return null; }
@@ -90,6 +90,14 @@
     $("odjazdy").querySelector(".miasta").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; kier = b.dataset.k; pam("portal_kier", kier); odjazdy(info); $("odjazdy").querySelector('[data-k="' + kier + '"]').focus(); };
   }
 
+  /* ---- plaża: tylko prognoza MET Norway (CC BY 4.0); danych IMGW portal nie pokazuje ---- */
+  function plaza(info) {
+    var t = Date.now() / 1000, H = D.plaza.prog.h, i = 0; while (i < H.length - 1 && H[i + 1][0] <= t) i++;
+    var x = H[i], l = function (v) { return v.toFixed(1).replace(".", ","); }, st = Math.round(x[1]) || 0;
+    if (t - D.plaza.pobrano > 43200) { $("plaza").innerHTML = "<p>Nie mamy teraz świeżej prognozy.</p>" + btn(ADR.plaza, "Otwórz aplikację"); return; }
+    $("plaza").innerHTML = '<p class="duze">' + st + '°C<small>Ustka, prognoza na teraz</small></p><ul class="morze"><li><b>' + Math.round(x[3] * 3.6) + " km/h</b>wiatr</li><li><b>" + (x[10] === null ? "–" : l(x[10]) + " m") + "</b>fale</li><li><b>" + (x[11] === null ? "–" : Math.round(x[11]) + "°C") + '</b>woda</li></ul><p class="cicho">Prognoza: MET Norway, CC BY 4.0, dane przetworzone. Ostrzeżenia są w aplikacji.</p>' + info + btn(ADR.plaza, "Ostrzeżenia i prognoza na tydzień");
+  }
+
   /* ---- wydarzenia ---- */
   function wydarzenia(info) {
     var t = teraz(), all = D.wydarzenia.events.filter(function (e) { return !miasto || e.city === miasto; });
@@ -133,7 +141,7 @@
     $("data").textContent = dluga(teraz().d);
     // nie przerysowujemy śmieci, gdy ktoś właśnie wpisuje adres
     wczytaj("smieci", function (i) { if (!($("adres") && $("adres").value)) smieci(i); });
-    wczytaj("odjazdy", odjazdy); wczytaj("wydarzenia", wydarzenia); wczytaj("terminy", terminy);
+    wczytaj("odjazdy", odjazdy); wczytaj("plaza", plaza); wczytaj("wydarzenia", wydarzenia); wczytaj("terminy", terminy);
   }
   $("lista").innerHTML = CFG.aplikacje.map(function (a) { return '<li><a target="_blank" rel="noopener" href="' + esc(a.adres) + '"><img src="' + esc(a.ikona) + '" alt="" width="56" height="56"><span><b>' + esc(a.nazwa) + "</b><small>" + esc(a.opis) + "</small><small>" + esc(a.adres.replace(/^https:\/\/|\/$/g, "")) + "</small></span></a></li>"; }).join("");
   if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) $("instal").hidden = true;

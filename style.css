@@ -49,5 +49,7 @@ input{width:100%;min-height:48px;font:500 16px Poppins,system-ui,sans-serif;colo
 details{margin-top:20px}summary{min-height:44px;display:list-item;padding:10px 0;font-weight:700;cursor:pointer}details p{margin-bottom:8px}
 footer{background:var(--gr);color:#fff;padding:22px 18px;text-align:center;font-size:14px}
 #lista img{flex:none}@media(max-width:700px){.scena path[fill="url(#swiatlo)"]{display:none}}
+.karty>section:last-child:nth-child(odd){grid-column:1/-1}
+.morze{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.morze b{display:block;font-size:20px;line-height:1.2}.morze li{font-size:14px;color:var(--mut)}.morze b{color:var(--ink)}
 .kawa{margin-top:28px;flex-direction:row;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center}
 .kawa>div:first-child{display:flex;flex-direction:column;flex:1 1 260px;gap:12px}.kawa .btn{margin-top:0}.kawa img{flex:none;border-radius:14px}
