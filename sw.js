@@ -1,7 +1,7 @@
 /* Praca offline. Po KAŻDEJ zmianie plików podbij numer CACHE (np. portal-v2). */
-var CACHE = "portal-slupsk-ustka-v10";
-var START = ["./", "index.html", "styl.css?v=4", "portal.js?v=4", "dzis.js?v=4", "minutek.js?v=4", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=4", "qrcode.js", "ikona.svg", "ikona-192.png", "kawa-qr.png",
-  "app-smieci.svg", "app-wydarzenia.svg", "app-terminy.svg", "app-odjazdy.svg", "app-plaza.svg", "font-poppins-latin-500.woff2", "font-poppins-latin-700.woff2", "font-poppins-latin-ext-500.woff2", "font-poppins-latin-ext-700.woff2"];
+var CACHE = "portal-slupsk-ustka-v11";
+var START = ["./", "index.html", "styl.css?v=5", "portal.js?v=5", "dzis.js?v=5", "minutek.js?v=5", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=5", "qrcode.js", "ikona.svg", "ikona-192.png", "kawa-qr.png",
+  "app-smieci.svg", "app-wydarzenia.svg", "app-terminy.svg", "app-odjazdy.svg", "app-plaza.svg", "ikona-talerzyk.png", "ikona-kilowatek.png", "ikona-terminy.png", "ikona-kocieoko.png", "font-poppins-latin-500.woff2", "font-poppins-latin-700.woff2", "font-poppins-latin-ext-500.woff2", "font-poppins-latin-ext-700.woff2"];
 self.addEventListener("install", function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(START); }).then(function () { return self.skipWaiting(); }));
 });

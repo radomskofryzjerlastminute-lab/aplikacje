@@ -85,6 +85,58 @@ window.PORTAL = {
       cechy: ["Dziś / Jutro / Weekend", "Zapisz i przypomnij", "Dodaj wydarzenie", "Bez logowania"],
       ekrany: ["ekran-wydarzenia.jpg", "ekran-wydarzenia-2.jpg"],
       linki: []
+    },
+    {
+      id: "talerzyk",
+      nazwa: "Talerzyk",
+      haslo: "Licznik kalorii ze zdjęcia posiłku",
+      opis: "Zrób zdjęcie talerza, a Talerzyk policzy kalorie, białko, węglowodany i tłuszcz. Albo wybierz produkty jak w kasie samoobsługowej. Woda, kroki, waga, witaminy.",
+      adres: "https://talerzyk.naszlastminute.pl/",
+      ikona: "ikona-talerzyk.png",
+      kolor: "#1f5c43",
+      status: "dziala",
+      cechy: ["Kalorie ze zdjęcia lub głosu", "Ponad 200 polskich produktów", "Woda, kroki, waga", "Bez konta, dane w telefonie"],
+      ekrany: ["ekran-talerzyk.webp", "ekran-talerzyk-2.webp"],
+      linki: []
+    },
+    {
+      id: "kilowatek",
+      nazwa: "Kilowatek",
+      haslo: "Co w domu bierze prąd i gdzie oszczędzić",
+      opis: "Zaznacz urządzenia, a zobaczysz, ile kosztują. Dodaj rachunek ze zdjęcia i sprawdź, czy kwota się zgadza. Minutek podpowie, od czego zacząć oszczędzanie.",
+      adres: "https://kilowatek.naszlastminute.pl/",
+      ikona: "ikona-kilowatek.png",
+      kolor: "#12203a",
+      status: "dziala",
+      cechy: ["Koszt każdego urządzenia", "Rachunek ze zdjęcia", "Stawki Energi na 2027 rok", "Bez zakładania konta"],
+      ekrany: ["ekran-kilowatek.jpg"],
+      linki: []
+    },
+    {
+      id: "pamietnik",
+      nazwa: "Pamiętnik terminów",
+      haslo: "Przegląd auta, OC, dowód, dentysta",
+      opis: "Powiedz datę albo zrób zdjęcie polisy, a Minutek zapisze termin. Dodasz go do kalendarza w telefonie, który przypomni na czas.",
+      adres: "https://terminy.naszlastminute.pl/",
+      ikona: "ikona-terminy.png",
+      kolor: "#7d0c11",
+      status: "dziala",
+      cechy: ["Data ze zdjęcia", "Zapis głosem", "Dodawanie do kalendarza", "Działa bez internetu"],
+      ekrany: ["ekran-pamietnik.jpg"],
+      linki: []
+    },
+    {
+      id: "kocieoko",
+      nazwa: "Kocie oko",
+      haslo: "Lupa i czytanie na głos dla osób, które słabo widzą",
+      opis: "Powiększa drobny druk na żywo, czyta na głos etykiety, ulotki i zrzuty ekranu i mówi, jaki to kolor. Duże przyciski i napisy.",
+      adres: "https://kocieoko.naszlastminute.pl/",
+      ikona: "ikona-kocieoko.png",
+      kolor: "#143b4a",
+      status: "dziala",
+      cechy: ["Lupa na żywo", "Czytanie na głos", "Zrzuty ekranu", "Bez zakładania konta"],
+      ekrany: ["ekran-kocieoko.jpg", "ekran-kocieoko-2.jpg"],
+      linki: []
     }
   ],
 
@@ -124,6 +176,7 @@ window.PORTAL = {
 
   /* ---------- NOWOŚCI: najnowsze na górze ---------- */
   nowosci: [
+    { data: "2026-12-29", app: "wszystkie", t: "Cztery nowe aplikacje", o: "Talerzyk, Kilowatek, Pamiętnik terminów i Kocie oko. Za darmo i bez zakładania konta." },
     { data: "2026-12-29", app: "wszystkie", t: "Nowy portal i Zapytaj Minutka", o: "Napisz lub powiedz pytanie, a kotek poszuka odpowiedzi: śmieci, pociąg do Ustki, plaża, wydarzenia." },
     { data: "2026-12-29", app: "lastminute", t: "Nasz Last Minute: duża aktualizacja", o: "Asystent Minutek, prostszy układ do wyboru i łatwiejsze zakładanie profilu salonu." },
     { data: "2026-12-29", app: "rozklad", t: "Kiedy odjazd? w nowym wyglądzie", o: "Skróty do dworca, szpitala i Ustki oraz czytelniejsze menu." },
