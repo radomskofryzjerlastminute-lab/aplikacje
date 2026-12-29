@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://aplikacje.naszlastminute.pl/sitemap.xml

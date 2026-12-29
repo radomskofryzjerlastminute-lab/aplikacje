@@ -1,12 +1,19 @@
-// Praca offline. Po każdej zmianie plików podnieś numer w CACHE i ?v= w index.html.
-var CACHE = "portal-slupsk-ustka-v9";
-var PLIKI = ["./", "style.css?v=9", "config.js?v=9", "app.js?v=9", "manifest.webmanifest", "ikona.svg", "ikona-192.png", "kawa-qr.png", "app-smieci.svg", "app-wydarzenia.svg", "app-terminy.svg", "app-odjazdy.svg", "app-plaza.svg",
-  "font-poppins-latin-500.woff2", "font-poppins-latin-700.woff2", "font-poppins-latin-ext-500.woff2", "font-poppins-latin-ext-700.woff2"];
-self.addEventListener("install", function (e) { e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(PLIKI); }).then(function () { return self.skipWaiting(); })); });
-self.addEventListener("activate", function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== CACHE; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
-// Tylko pliki portalu. Dane z trzech aplikacji pobiera app.js i sam trzyma ich ostatnią kopię.
+/* Praca offline. Po KAŻDEJ zmianie plików podbij numer CACHE (np. portal-v2). */
+var CACHE = "portal-slupsk-ustka-v10";
+var START = ["./", "index.html", "styl.css?v=4", "portal.js?v=4", "dzis.js?v=4", "minutek.js?v=4", "minutek-stoi.webp", "minutek.webp", "dane-portalu.js?v=4", "qrcode.js", "ikona.svg", "ikona-192.png", "kawa-qr.png",
+  "app-smieci.svg", "app-wydarzenia.svg", "app-terminy.svg", "app-odjazdy.svg", "app-plaza.svg", "font-poppins-latin-500.woff2", "font-poppins-latin-700.woff2", "font-poppins-latin-ext-500.woff2", "font-poppins-latin-ext-700.woff2"];
+self.addEventListener("install", function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(START); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener("activate", function (e) {
+  e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (n) { return n !== CACHE; }).map(function (n) { return caches.delete(n); })); }).then(function () { return self.clients.claim(); }));
+});
+/* Najpierw sieć, bez internetu kopia z pamięci. Filmów nie zapisujemy (są duże). */
 self.addEventListener("fetch", function (e) {
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
-  e.respondWith(fetch(e.request).then(function (r) { if (r.ok) { var k = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, k); }); } return r; })
-    .catch(function () { return caches.match(e.request).then(function (m) { return m || (e.request.mode === "navigate" ? caches.match("./") : Response.error()); }); }));
+  var u = new URL(e.request.url);
+  if (e.request.method !== "GET" || u.origin !== location.origin || /\.mp4$/.test(u.pathname)) return;
+  e.respondWith(fetch(e.request).then(function (r) {
+    if (r.ok) { var cp = r.clone(); caches.open(CACHE).then(function (c) { c.put(e.request, cp); }); }
+    return r;
+  }).catch(function () { return caches.match(e.request, { ignoreSearch: false }).then(function (m) { return m || caches.match("index.html"); }); }));
 });

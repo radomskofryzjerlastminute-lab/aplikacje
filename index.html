@@ -2,24 +2,52 @@
 <html lang="pl">
 <head>
 <meta charset="utf-8">
-<title>Portal Słupsk i Ustka</title>
-<meta name="claude:search" content="Portal dla mieszkańców Słupska, Ustki i okolic. Na jednym ekranie pokazuje najbliższy wywóz śmieci dla wybranego adresu, odjazdy między Słupskiem a Ustką, wydarzenia i wolne terminy w salonach, a każda część otwiera osobną aplikację. Granatowo-żółty wygląd z latarnią morską i falami.">
-<meta name="description" content="Wywóz śmieci, odjazdy, pogoda na plaży, wydarzenia i wolne terminy w salonach. Słupsk, Ustka i okolice na jednym ekranie.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Słupsk i Ustka w telefonie – odjazdy, śmieci, plaża, wydarzenia, wolne terminy</title>
+<meta name="description" content="Darmowe aplikacje dla Słupska, Ustki i okolic w jednym miejscu: wywóz śmieci, odjazdy i dojazd, pogoda na plaży, wydarzenia oraz wolne terminy w salonach. Bez reklam i bez logowania.">
 <meta name="theme-color" content="#06405f">
+<link rel="canonical" href="https://aplikacje.naszlastminute.pl/">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="ikona.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="ikona-180.png">
-<link rel="stylesheet" href="style.css?v=9">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:title" content="Słupsk i Ustka w telefonie – darmowe aplikacje">
+<meta property="og:description" content="Odjazdy, wywóz śmieci, plaża, wydarzenia i wolne terminy. Wszystko dla Słupska, Ustki i okolic w jednym miejscu.">
+<meta property="og:url" content="https://aplikacje.naszlastminute.pl/">
+<meta property="og:image" content="https://aplikacje.naszlastminute.pl/og-portal.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styl.css?v=4">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ItemList","name":"Aplikacje Nasz Last Minute","itemListElement":[
+{"@type":"ListItem","position":1,"item":{"@type":"SoftwareApplication","name":"Nasz Last Minute","url":"https://naszlastminute.pl/","applicationCategory":"LifestyleApplication","operatingSystem":"Android, iOS, przeglądarka","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}},
+{"@type":"ListItem","position":2,"item":{"@type":"SoftwareApplication","name":"Kiedy wywóz? – śmieci Słupsk i Ustka","url":"https://smieci.naszlastminute.pl/","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, iOS, przeglądarka","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}},
+{"@type":"ListItem","position":3,"item":{"@type":"SoftwareApplication","name":"Wydarzenia Słupsk, Ustka i okolice","url":"https://wydarzenia.naszlastminute.pl/","applicationCategory":"EntertainmentApplication","operatingSystem":"Android, iOS, przeglądarka","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}},
+{"@type":"ListItem","position":4,"item":{"@type":"SoftwareApplication","name":"Kiedy odjazd? Słupsk i Ustka","url":"https://rozklad.naszlastminute.pl/","applicationCategory":"TravelApplication","operatingSystem":"Android, iOS, przeglądarka","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}},
+{"@type":"ListItem","position":5,"item":{"@type":"SoftwareApplication","name":"Plaża dziś – Ustka","url":"https://plaza.naszlastminute.pl/","applicationCategory":"WeatherApplication","operatingSystem":"Android, iOS, przeglądarka","offers":{"@type":"Offer","price":"0","priceCurrency":"PLN"}}}
+]}
+</script>
 </head>
 <body>
-<header>
-  <svg class="scena" viewBox="0 0 1200 400" aria-hidden="true">
+
+<header class="hero" id="start">
+  <div class="hero-in">
+    <p class="brand"><img src="ikona-192.png" alt="" width="34" height="34"> Nasz Last Minute</p>
+    <h1>Słupsk i&nbsp;Ustka w&nbsp;telefonie</h1>
+    <p class="lead">Darmowe aplikacje dla Słupska, Ustki i okolic. Bez reklam, bez zakładania kont.</p>
+    <minutek-okno tekst="Cześć, jestem Minutek! Zapytaj mnie." pole="Zapytaj…" kolor="#06405f"></minutek-okno>
+    <div class="hero-apps" id="heroApps"></div>
+    <div class="hero-btns">
+      <a class="btn gold" href="#dzis">☀️ Co dziś?</a>
+      <button class="btn glass" type="button" id="btnInstall" hidden>📲 Dodaj do telefonu</button>
+    </div>
+  </div>
+  <div class="scena" aria-hidden="true"><svg viewBox="0 0 1200 400" aria-hidden="true">
     <defs>
-      <linearGradient id="niebo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#06405f"/><stop offset=".62" stop-color="#0b7285"/><stop offset="1" stop-color="#ffc33d"/></linearGradient>
       <linearGradient id="swiatlo" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
     </defs>
-    <rect x="-3600" width="4800" height="400" fill="url(#niebo)"/>
     <circle cx="880" cy="312" r="58" fill="#ffe08a"/>
     <path d="M1046 118 520 40v120z" fill="url(#swiatlo)"/>
     <path id="f0" d="M0 322q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V400H0z" fill="#12a5b5"/><use href="#f0" x="-1200"/><use href="#f0" x="-2400"/><use href="#f0" x="-3600"/>
@@ -29,36 +57,158 @@
     <path d="M1034 134h56v12h-56z" fill="#04293d"/><path d="M1045 104h34v30h-34z" fill="#ffe9a8"/><path d="m1040 104 22-22 22 22z" fill="#d9482b"/>
     <path id="f1" d="M-50 352q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V400H-50z" fill="#0b7285"/><use href="#f1" x="-1200"/><use href="#f1" x="-2400"/><use href="#f1" x="-3600"/>
     <path id="f2" d="M0 378q50-14 100 0t100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0 100 0V400H0z" fill="#06405f"/><use href="#f2" x="-1200"/><use href="#f2" x="-2400"/><use href="#f2" x="-3600"/>
-  </svg>
-  <div class="tytul"><h1>Portal Słupsk i&nbsp;Ustka</h1><p id="data"></p></div>
+  </svg></div>
 </header>
+
+<nav class="tabbar" aria-label="Sekcje">
+  <a href="#dzis" data-s="dzis"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.500v2M12 19.500v2M2.500 12h2M19.500 12h2M5.300 5.300l1.400 1.400M17.300 17.300l1.400 1.400M5.300 18.700l1.400-1.400M17.300 6.700l1.400-1.400"/></svg>Dziś</a>
+  <a href="#aplikacje" data-s="aplikacje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.800"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.800"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.800"/></svg>Aplikacje</a>
+  <a href="#salony" data-s="salony"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6.500" r="2.500"/><circle cx="6" cy="17.500" r="2.500"/><path d="M8.200 8 20 18M8.200 16 20 6"/></svg>Salony</a>
+  <a href="#galeria" data-s="galeria"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg>Galeria</a>
+  <a href="#kawa" data-s="kawa"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h12v6a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM17 10.500h1.500a2.500 2.500 0 0 1 0 5H17M9 3v2.500M13 3v2.500"/></svg>Kawa</a>
+</nav>
+
 <main>
-  <noscript><p>Do działania portalu potrzebny jest włączony JavaScript.</p></noscript>
-  <div class="karty">
-    <section aria-labelledby="h1s"><div class="gl"><img src="app-smieci.svg" alt="" width="44" height="44"><h2 id="h1s">Wywóz śmieci</h2></div><div id="smieci" aria-live="polite"><p class="cicho">Wczytuję…</p></div></section>
-    <section aria-labelledby="h4s"><div class="gl"><img src="app-odjazdy.svg" alt="" width="44" height="44"><h2 id="h4s">Słupsk–Ustka</h2></div><div id="odjazdy"><p class="cicho">Wczytuję…</p></div></section>
-    <section aria-labelledby="h6s"><div class="gl"><img src="app-plaza.svg" alt="" width="44" height="44"><h2 id="h6s">Plaża dziś</h2></div><div id="plaza"><p class="cicho">Wczytuję…</p></div></section>
-    <section aria-labelledby="h2s"><div class="gl"><img src="app-wydarzenia.svg" alt="" width="44" height="44"><h2 id="h2s">Wydarzenia</h2></div><div id="wydarzenia"><p class="cicho">Wczytuję…</p></div></section>
-    <section aria-labelledby="h3s"><div class="gl"><img src="app-terminy.svg" alt="" width="44" height="44"><h2 id="h3s">Wolne terminy</h2></div><div id="terminy"><p class="cicho">Wczytuję…</p></div></section>
-  </div>
-  <h2 class="wsz">Wszystkie aplikacje</h2>
-  <ul id="lista"></ul>
-  <section class="kawa" id="kawa" aria-labelledby="h5s">
-    <div>
-      <h2 id="h5s">☕ Postaw kawę</h2>
-      <p>Wszystkie aplikacje są darmowe i bez reklam. Robię je po godzinach dla mieszkańców. Jeśli Ci pomagają, postaw kawę. To daje energię na kolejne.</p>
-      <a class="btn" id="kawaBtn" href="https://buycoffee.to/kawadlalastminute" target="_blank" rel="noopener">Postaw kawę na buycoffee.to</a>
-      <p class="cicho">Albo zeskanuj kod telefonem.</p>
+
+  <!-- ===== DZIŚ ===== -->
+  <section id="dzis" class="sec">
+    <div class="sec-h">
+      <h2>☀️ Dziś w Słupsku i Ustce</h2>
+      <p class="mut" id="dzisData"></p>
     </div>
-    <img id="kawaQr" src="kawa-qr.png" alt="Kod QR: Postaw kawę" width="180" height="180" loading="lazy">
+    <div class="grid2">
+      <article class="card w-smieci">
+        <h3><img src="app-smieci.svg" alt="" width="32" height="32"> Wywóz śmieci</h3>
+        <div class="dz" id="smieci" aria-live="polite"><p class="cicho">Wczytuję…</p></div>
+      </article>
+      <article class="card w-odj">
+        <h3><img src="app-odjazdy.svg" alt="" width="32" height="32"> Słupsk–Ustka</h3>
+        <div class="dz" id="odjazdy"><p class="cicho">Wczytuję…</p></div>
+      </article>
+      <article class="card w-pla">
+        <h3><img src="app-plaza.svg" alt="" width="32" height="32"> Plaża dziś</h3>
+        <div class="dz" id="plaza"><p class="cicho">Wczytuję…</p></div>
+      </article>
+      <article class="card w-wyd">
+        <h3><img src="app-wydarzenia.svg" alt="" width="32" height="32"> Wydarzenia</h3>
+        <div class="dz" id="wydarzenia"><p class="cicho">Wczytuję…</p></div>
+      </article>
+      <article class="card w-lm">
+        <h3><img src="app-terminy.svg" alt="" width="32" height="32"> Wolne terminy</h3>
+        <div class="dz" id="terminy"><p class="cicho">Wczytuję…</p></div>
+      </article>
+    </div>
   </section>
-  <details id="instal"><summary>Dodaj portal do ekranu telefonu</summary>
-    <p><b>Android (Chrome):</b> menu ⋮, potem „Zainstaluj aplikację” albo „Dodaj do ekranu głównego”.</p>
-    <p><b>iPhone (Safari):</b> „Udostępnij”, potem „Do ekranu początkowego”.</p></details>
+
+  <!-- ===== APLIKACJE ===== -->
+  <section id="aplikacje" class="sec">
+    <div class="sec-h">
+      <h2>📱 Nasze aplikacje</h2>
+      
+    </div>
+    <div id="apps" class="apps"></div>
+  </section>
+
+  <!-- ===== SALONY ===== -->
+  <section id="salony" class="sec salony">
+    <div class="sal-hero">
+      <div>
+        <p class="kicker">Dla salonów i gabinetów</p>
+        <h2>Puste okienko w grafiku? Zapełnij je w 30 sekund</h2>
+        <p>Odwołana wizyta o 14:30? Wpisz wolny termin, a klienci ze Słupska, Ustki i okolic zobaczą go od razu i dostaną powiadomienie. Za darmo, bez prowizji, bez umów.</p>
+        <a class="btn gold" id="salZaloz" href="#">✨ Załóż konto salonu</a>
+      </div>
+      <button class="sal-film" type="button" id="salFilm" aria-label="Obejrzyj film dla salonów">
+        <img id="salFilmImg" alt="">
+        <span class="play">▶</span>
+        <span class="cap">Film 25 s</span>
+      </button>
+    </div>
+    <div class="zalety" id="salZalety"></div>
+    <h3 class="h3">Strony dla Twojej branży</h3>
+    <div class="podstrony" id="salPodstrony"></div>
+    <h3 class="h3">Tak wygląda aplikacja od środka</h3>
+    <div class="strip" id="salEkrany"></div>
+  </section>
+
+  <!-- ===== GALERIA ===== -->
+  <section id="galeria" class="sec">
+    <div class="sec-h">
+      <h2>🎬 Filmy i grafiki</h2>
+      
+    </div>
+    <div class="chips" id="galFiltr"></div>
+    <div class="gal" id="gal"></div>
+    <div class="galmore" id="galMore"></div>
+  </section>
+
+  <!-- ===== NOWOŚCI ===== -->
+  <section id="nowosci" class="sec">
+    <div class="sec-h"><h2>🆕 Co nowego</h2></div>
+    <ol class="news" id="news"></ol>
+  </section>
+
+  <!-- ===== KAWA ===== -->
+  <section id="kawa" class="sec">
+    <div class="card kawa">
+      <div>
+        <h2>☕ Postaw kawę</h2>
+        <p>Aplikacje są darmowe i bez reklam. Robię je po godzinach dla mieszkańców.</p>
+        <a class="btn kawa-btn" id="kawaBtn" href="#" target="_blank" rel="noopener">☕ Postaw kawę na buycoffee.to</a>
+        <p class="mut small">Albo zeskanuj kod telefonem.</p>
+      </div>
+      <img id="kawaQr" class="qr" alt="Kod QR: Postaw kawę" width="200" height="200" loading="lazy">
+    </div>
+  </section>
+
+  <!-- ===== POLEĆ ===== -->
+  <section id="polec" class="sec">
+    <div class="card polec">
+      <div>
+        <h2>💜 Poleć znajomym</h2>
+        <p>Jeden link do wszystkich aplikacji.</p>
+        <div class="share">
+          <button class="btn" type="button" id="shNative">📤 Udostępnij</button>
+          <a class="btn wa" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn fb" id="shFb" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn" id="shSms">SMS</a>
+          <button class="btn ghost" type="button" id="shCopy">🔗 Kopiuj link</button>
+        </div>
+      </div>
+      <div class="qrbox"><div id="qrPortal"></div><p class="mut small">Kod QR do tej strony</p></div>
+    </div>
+  </section>
+
 </main>
-<footer><p>Nasz Last Minute · kontakt@naszlastminute.pl</p><p>Wybrany adres zostaje tylko w tym telefonie.</p><details class="dane"><summary>Informacje o danych</summary><p>Prognoza na karcie „Plaża dziś”: <a target="_blank" rel="noopener" href="https://www.met.no/en">MET Norway</a>, licencja <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dane przetworzone.</p></details></footer>
+
+<footer class="foot">
+  <p><b>Nasz Last Minute</b> · aplikacje dla mieszkańców Słupska, Ustki i okolic</p>
+  <p>Kontakt: <a id="footMail" href="#"></a></p>
+  <details>
+    <summary>Prywatność</summary>
+    <p>Strona nie używa reklam, ciasteczek reklamowych ani zewnętrznej analityki. Wybrany adres do wywozu śmieci i ostatnia wizyta są zapisywane tylko w Twoim telefonie (pamięć przeglądarki). Pytania do Minutka zostają w telefonie. Gdy mówisz, głos zamienia na tekst przeglądarka, na przykład przez serwery Google lub Apple. Strona prywatna, niezwiązana z urzędami, przewoźnikami ani firmami odbierającymi odpady.</p>
+  </details>
+  <details>
+    <summary>Informacje o danych</summary>
+    <p>Prognoza na karcie „Plaża dziś” i w odpowiedziach Minutka: <a target="_blank" rel="noopener" href="https://www.met.no/en">MET Norway</a>, licencja <a target="_blank" rel="noopener" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, dane przetworzone. Pozostałe dane pochodzą z naszych aplikacji.</p>
+  </details>
+</footer>
+
+
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-in" role="dialog" aria-modal="true" aria-label="Podgląd">
+    <button class="x" type="button" id="modalX" aria-label="Zamknij">✕</button>
+    <div id="modalBody"></div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
 <dialog id="film" aria-label="Film"><button type="button" id="filmX">Zamknij</button><video controls playsinline preload="none" width="1080" height="1920"></video></dialog>
-<script src="config.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="dane-portalu.js?v=4"></script>
+<script src="qrcode.js"></script>
+<script src="portal.js?v=4"></script>
+<script src="dzis.js?v=4"></script>
+<script src="minutek.js?v=4"></script>
 </body>
 </html>
