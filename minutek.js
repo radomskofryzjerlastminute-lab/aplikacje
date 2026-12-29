@@ -613,4 +613,6 @@
   });
   if (PORT && location.hash === "#minutek") otworz();
   window.MINUTEK = { odpowiedz: odpowiedz, zapytaj: zapytaj };
+  /* licznik wejść (same sumy dzienne) dla portalu i aplikacji z tym skryptem */
+  try { var LI = document.createElement("script"); LI.src = BAZA + "licznik.js"; LI.async = true; document.head.appendChild(LI); } catch (x) { }
 })();

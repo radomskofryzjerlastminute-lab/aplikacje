@@ -2,7 +2,6 @@
   {"id": "linia-11", "a": "Kiedy odjazd", "t": "Sprawdzić linię 11 od 1 stycznia", "do": "2026-12-31", "o": "ZIM zapowiedział osobny komunikat o kursowaniu linii 11 od 1 stycznia 2027. Sprawdź go na zimslupsk.pl i popraw ostrzeżenie w aplikacji, jeśli mówi co innego.", "kto": "claude"},
   {"id": "salon-probny", "a": "Salony", "t": "Zdecydować, co z salonem „Ustka”", "do": "", "o": "Adres „Ustka Główna 1”. Wygląda na próbny, a widzą go klienci.", "kto": "ty"},
   {"id": "kocieoko-opis", "a": "Kocie oko", "t": "Włączyć opis zdjęć", "do": "", "o": "Przycisk „Opisz, co widać” jest ukryty, bo funkcja w Supabase nie przyjmuje zapytań z naszlastminute.pl. Korzysta z Twojego klucza AI. Do Twojej decyzji.", "kto": "claude"},
-  {"id": "licznik", "a": "Wszystkie aplikacje", "t": "Włączyć licznik wejść", "do": "", "o": "Aplikacje ze Słupska i Ustki nie liczą jeszcze wejść. Potrzebna jest zmiana w bazie danych. Do Twojej decyzji.", "kto": "claude"},
   {"id": "telefon-test", "a": "Kocie oko, Pamiętnik terminów, Salony", "t": "Sprawdzić na telefonie", "do": "", "o": "Lupa i czytanie napisu, zapis daty głosem i ze zdjęcia, logowanie salonu i klienta.", "kto": "ty"},
   {"id": "model-2027", "a": "Salony", "t": "Wymienić model AI", "do": "2027-05-07", "o": "Google wycofa obecny model Gemini 3.1 Flash-Lite. Bez wymiany AI przestanie odpowiadać.", "kto": "claude"},
   {"id": "kapieliska", "a": "Plaża dziś", "t": "Dodać kąpieliska na sezon 2027", "do": "2027-05-31", "o": "Daty, godziny i strzeżone odcinki z oficjalnej strony sanepidu i miasta.", "kto": "claude"},

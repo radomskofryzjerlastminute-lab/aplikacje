@@ -18,6 +18,7 @@ function plan() {
   if (s.bledy.length) w.push(["Coś się nie wczytało (" + s.bledy[0].split(":")[0] + "). Dotknij strzałki u góry, żeby odświeżyć.", null]);
   if (s.zgl.length) w.push(["Sprawdź " + odm(s.zgl.length, "zgłoszenie", "zgłoszenia", "zgłoszeń") + ". Najpierw zadzwoń, potem zatwierdź.", "spr"]);
   s.pilne.forEach(function (x) { w.push([x.a + ": " + x.t.charAt(0).toLowerCase() + x.t.slice(1) + ".", "zad"]); });
+  if (s.wej && !s.nieLicz) w.push(["Wyłącz liczenie tego urządzenia, żeby nie zawyżać statystyk.", "sta"]);
   if (s.adminS && s.plik && !s.plik.blad && !s.plik.czas) w.push(["Wgraj plik dla Claude. Bez niego nowy czat nie będzie znał aplikacji.", "zad"]);
   if (!w.length) return o("Nic pilnego. Wszystko jest sprawdzone.");
   var z = w.slice(0, 4), cel = z.filter(function (x) { return x[1]; })[0];
@@ -38,9 +39,16 @@ function pilne() { var s = P.stan(); if (s.sprawdzam) return o("Właśnie sprawd
 /* ---- aplikacje: nazwy w pytaniach ---- */
 var AP = [["portal", "portal"], ["salony", "salon"], ["kocieoko", "kocie|kociego|kocim|lup"], ["kilowatek", "kilowat"], ["talerzyk", "talerz"], ["terminy", "pamietnik"], ["smieci", "smiec|wywoz"], ["rozklad", "odjazd|rozklad|autobus|pociag"], ["plaza", "plaz|pogod|morz"], ["wydarzenia", "wydarzen"]];
 function apka(q) { var i, w = AP.filter(function (a) { return new RegExp("\\b(" + a[1] + ")").test(q); }); return w.length ? w[0][0] : null; }
-function wejscia() {
+function ileSal() {
   var s = P.stan(); if (!s.sal) return o("Liczbę salonów widać po zalogowaniu.", null, "kon"); var n = s.sal.filter(Boolean).length;
-  return o(["Zatwierdzone salony: " + n + ". Czekają: " + (s.sal.length - n) + "." + (s.ter ? " Wolne terminy teraz: " + s.ter.n + "." : ""), "Aplikacje ze Słupska i Ustki nie liczą jeszcze wejść."], null, "sta");
+  return o("Zatwierdzone salony: " + n + ". Czekają: " + (s.sal.length - n) + "." + (s.ter ? " Wolne terminy teraz: " + s.ter.n + "." : ""), null, "sta");
+}
+function wejscia(q) {
+  var s = P.stan(), a = apka(q), w = s.wej; if (!w) return o("Liczbę wejść widać po zalogowaniu.", null, "kon");
+  function l(v) { return "Dziś " + v[0] + ", wczoraj " + v[1] + ", w 7 dni " + v[2] + ", w 30 dni " + v[3] + "."; }
+  if (a) return o([P.nazwa(a) + ". " + l((w.apki || {})[a] || [0, 0, 0, 0]), "Każdy telefon liczy się raz dziennie."], null, "sta");
+  var r = [0, 0, 0, 0]; Object.keys(w.apki || {}).forEach(function (k) { w.apki[k].forEach(function (x, i) { r[i] += x; }); });
+  return o(["Wszystkie aplikacje razem. " + l(r), "Każdy telefon liczy się raz dziennie w każdej aplikacji."], null, "sta");
 }
 function dane(k, n, kiedy) { return function () { var s = P.stan().stany[k]; return o([n + (s ? ": " + s.charAt(0).toLowerCase() + s.slice(1) + "." : "."), kiedy], ["Wejdź w „Zadania” i rozwiń „Stałe polecenia”.", "Przy „" + n + "” dotknij „Skopiuj polecenie”.", "Wklej je w rozmowie z Claude."], "zad"); }; }
 function wersje(q) { var s = P.stan(), a = apka(q); if (a && s.wer[a]) return o(P.nazwa(a) + " ma wersję " + s.wer[a] + "."); return o("Panel ma wersję " + s.wersja + ". Wersje pozostałych aplikacji są w „Zadaniach”, na dole.", null, "zad"); }
@@ -65,7 +73,9 @@ var T = [
   { id: "wiad", k: ["wiadomosc", "komunikat", "odpisac", "napisac|salon", "napisac|klient"], a: o("Wiadomości i komunikaty są w panelu Salonów. Otworzysz go w „Kontach”, przyciskiem „Salony”.", null, "kon") },
   { id: "powiad", w: 4, k: ["powiadomien", "zawiadom", "skad|bede|wiedzial"], a: o(["Ten panel nie wysyła jeszcze powiadomień. Liczbę spraw zobaczysz na dole po otwarciu.", "Powiadomienia o nowych wpisach możesz włączyć w panelu Salonów."], null, "kon") },
 
-  { id: "wej", k: ["najpopularn", "najczesciej", "ile|salon", "ile|osob", "ile|telefonow", "kto|korzysta", "ile|wejsc", "ile|odwiedz", "odwiedzin", "ile|uzytkownik", "ktos|korzysta", "ile|ludzi", "ktora|popularn"], f: wejscia },
+  { id: "ileS", w: 3, k: ["ile|salon", "ile|terminow"], f: ileSal },
+  { id: "nielicz", w: 4, k: ["nie|liczyc", "mojego|telefon", "nie|licz", "moj|telefon", "wylaczyc|liczenie", "moje|wejscia", "to|urzadzenie"], f: function () { return o(P.stan().nieLicz ? "To urządzenie nie jest liczone. Ustaw to też w innych przeglądarkach i na komputerze." : "To urządzenie jest teraz liczone. Żeby je wyłączyć:", P.stan().nieLicz ? null : ["Wejdź w „Statystyki”.", "Dotknij „Nie licz tego urządzenia”.", "Zrób to w każdej przeglądarce, której używasz."], "sta"); } },
+  { id: "wej", w: 5, k: ["najpopularn", "najczesciej", "ile|osob", "ile|telefonow", "kto|korzysta", "ile|wejsc", "ile|odwiedz", "odwiedzin", "ile|uzytkownik", "ktos|korzysta", "ile|ludzi", "ktora|popularn"], f: wejscia },
 
   { id: "zal", w: 2, k: ["zalezy", "zaleznos", "przestanie|dzialac", "co|padnie", "nie|dziala|github", "supabase", "github", "cloudflare", "co|jesli|nie|dziala", "awaria|bazy"], f: zalezy },
   { id: "domena", k: ["domen", "ovh"], a: o("Domenę naszlastminute.pl opłacasz co rok w OVH. Bez niej przestaną działać wszystkie adresy. W OVH widać automatyczne odnowienie w grudniu 2027.", null, "kon") },
@@ -94,7 +104,7 @@ var T = [
   { id: "odsw", k: ["odswiez", "strzalka", "przycisk|gorze"], a: o("Okrągła strzałka u góry pobiera najnowsze dane. W „Zadaniach” sprawdza też od nowa wszystkie aplikacje.") },
   { id: "niedz", k: ["nie|dziala", "blad", "nie|wczytuje", "problem", "zepsul"], f: function (q) { var a = apka(q), s = P.stan(); if (a && s.wer[a] !== undefined && s.gotoweZ) return o(s.wer[a] ? P.nazwa(a) + " odpowiada, wersja " + s.wer[a] + ". Jeśli coś w niej nie działa, napisz do Claude, co widzisz, najlepiej ze zrzutem ekranu." : P.nazwa(a) + " teraz nie odpowiada. Odśwież panel za kilka minut. Jeśli to się powtórzy, napisz do Claude.", null, "zad"); return o("Spróbuj po kolei:", ["Dotknij strzałki u góry.", "Sprawdź internet.", "Zamknij panel i otwórz ponownie.", "Gdy nie pomoże, zrób zrzut ekranu i wyślij go Claude."]); } },
   { id: "licz", k: ["czerwona|liczba", "co|znaczy|liczba", "cyfra", "kolko"], a: o("Liczba przy „Zgłoszeniach” to sprawy do sprawdzenia, a przy „Zadaniach” rzeczy pilne, na najbliższe 14 dni.") },
-  { id: "panel", k: ["jak|dziala|panel", "do|czego|panel", "co|to|panel", "co|tu|jest", "zakladk", "wyjasnij|panel", "opisz|panel", "jak|to|dziala", "pomoc"], a: o("Panel ma cztery zakładki:", ["Zgłoszenia: salony, które czekają na zatwierdzenie.", "Zadania: co zaktualizować i jak to zrobić.", "Statystyki: ile jest salonów i wolnych terminów.", "Konta: logowanie i numer wersji."]) },
+  { id: "panel", k: ["jak|dziala|panel", "do|czego|panel", "co|to|panel", "co|tu|jest", "zakladk", "wyjasnij|panel", "opisz|panel", "jak|to|dziala", "pomoc"], a: o("Panel ma cztery zakładki:", ["Zgłoszenia: salony, które czekają na zatwierdzenie.", "Zadania: co zaktualizować i jak to zrobić.", "Statystyki: ile telefonów otwiera aplikacje, ile jest salonów i terminów.", "Konta: logowanie i numer wersji."]) },
   { id: "zZgl", k: ["zakladka|zgloszenia", "do|czego|zgloszenia"], a: o("„Zgłoszenia” zbierają w jednym miejscu nowe salony, nadużycia i salony polecone przez klientów.", null, "spr") },
   { id: "zZad", k: ["zakladka|zadania", "do|czego|zadania"], a: o("„Zadania” pokazują, co jest nieaktualne. Na górze jest przycisk aktualizacji, niżej rzeczy pilne, zadania na później, stałe polecenia, plik dla Claude i wersje aplikacji.", null, "zad") },
   { id: "zKon", k: ["zakladka|konta", "do|czego|konta"], a: o("W „Kontach” logujesz się i wylogowujesz, dodasz panel do ekranu telefonu, przejdziesz do paneli innych aplikacji i sprawdzisz numer wersji.", null, "kon") },
@@ -120,7 +130,7 @@ function odpowiedz(pyt) {
 }
 
 /* ---- okno ---- */
-var POD = { spr: ["Jak zatwierdzić zgłoszenie?", "Co się stanie, gdy odrzucę?"], zad: ["Jak zaktualizować dane?", "Jak zacząć nowy czat?"], sta: ["Ile jest salonów?"], kon: ["Jak zmienić hasło?", "Jak dodać panel do ekranu?"] };
+var POD = { spr: ["Jak zatwierdzić zgłoszenie?", "Co się stanie, gdy odrzucę?"], zad: ["Jak zaktualizować dane?", "Jak zacząć nowy czat?"], sta: ["Ile osób korzysta?", "Jak nie liczyć mojego telefonu?"], kon: ["Jak zmienić hasło?", "Jak dodać panel do ekranu?"] };
 function podp() { $("miP").innerHTML = ["Co mam teraz zrobić?"].concat(POD[P.widok()] || [], "Jak działa ten panel?").map(function (x) { return '<button type="button" data-mi="' + e(x) + '">' + e(x) + "</button>"; }).join(""); }
 function dodaj(kl, h) { var d = document.createElement("div"); d.className = kl; d.innerHTML = h; $("miL").append(d); d.scrollIntoView({ block: kl === "ja" ? "start" : "nearest" }); return d; }
 function pokaz(w) { dodaj("on", w.t.map(function (x) { return "<p>" + e(x) + "</p>"; }).join("") + (w.l ? "<ol>" + w.l.map(function (x) { return "<li>" + e(x) + "</li>"; }).join("") + "</ol>" : "") + (w.i && w.i[0] !== P.widok() ? '<button type="button" class="btn" data-mid="' + w.i[0] + '">Otwórz: ' + EK[w.i[0]] + "</button>" : "")); }

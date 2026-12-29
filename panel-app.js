@@ -13,7 +13,7 @@ var APKI = [["portal", "Portal"], ["salony", "Salony"], ["smieci", "Kiedy wywóz
 var KAT = { fryzjer: "Fryzjer", uroda: "Uroda", masaz: "Masaż", stomatolog: "Stomatolog" };
 var DOM = { salony: "", portal: "aplikacje.", smieci: "smieci.", rozklad: "rozklad.", plaza: "plaza.", wydarzenia: "wydarzenia.", talerzyk: "talerzyk.", kilowatek: "kilowatek.", terminy: "terminy.", kocieoko: "kocieoko." };
 var ZAD = [], POL = [], STANY = {}, ZBIOR = false, PL = null, PLIK = "Slupsk-Ustka-dla-Claude.zip", KON = null, WER = {}, SPRAWDZAM = false;
-var TER = null, LISTA = [], BLEDY = [], SAL = null, WID = null, GOTOWE = false, trwa = false, OST = 0;
+var TER = null, LISTA = [], BLEDY = [], SAL = null, WEJ = null, WID = null, GOTOWE = false, trwa = false, OST = 0;
 
 function e(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function info(t, zle) { $("info").textContent = t || ""; $("info").classList.toggle("zle", !!zle); if (t) scrollTo(0, 0); }
@@ -69,7 +69,7 @@ async function wczytaj() {
   await Promise.all(Object.keys(BAZY).map(function (k) { return kto(k).catch(function (x) { B.push(BAZY[k].n + ": " + opis(x)); }); }));
   async function cz(n, f) { try { L.push([n, await f()]); } catch (x) { B.push(n + ": " + opis(x)); L.push([n, []]); } }
   var p = [];
-  if (BAZY.s.admin) p.push(cz(1, zSalonow)); else SAL = null;
+  if (BAZY.s.admin) p.push(cz(1, zSalonow), rpc("s", "admin_wejscia_nlm").then(function (x) { WEJ = x; }).catch(function (x) { WEJ = null; B.push("Licznik wejść: " + opis(x)); })); else SAL = WEJ = null;
   await Promise.all(p);
   LISTA = [].concat.apply([], L.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; })); BLEDY = B; GOTOWE = true; trwa = false; OST = Date.now(); $("odsw").classList.remove("kr"); rysuj(); plikStan();
 }
@@ -91,14 +91,19 @@ function rysSpr() {
   if (!LISTA.length && !n.length && !BLEDY.length) h += '<div class="k"><h3>Nic nie czeka</h3><p>Wszystko jest sprawdzone.</p></div>';
   $("spr").innerHTML = h + (n.length ? logH() : "");
 }
+function nieLicz() { return /(^|; )lm_nie_licz=1/.test(document.cookie); }
 /* salony z bazy i wolne terminy z pliku, który co godzinę odświeża robot */
 function rysSta() {
   var h = brakH(); if (!BAZY.s.admin) { $("sta").innerHTML = h + logH(); return; }
   function dl(l) { return "<dl>" + l.map(function (x) { return "<dt>" + x[0] + "</dt><dd>" + (x[1] === null ? "–" : liczba(x[1])) + "</dd>"; }).join("") + "</dl>"; }
+  if (WEJ) {
+    var a = WEJ.apki || {}, su = [0, 0, 0, 0], l = APKI.map(function (x) { var v = a[x[0]] || [0, 0, 0, 0]; v.forEach(function (q, i) { su[i] += q; }); return [x[1], v]; }).sort(function (x, y) { return y[1][2] - x[1][2] || y[1][3] - x[1][3]; });
+    var w = function (n, v, c) { return '<tr class="' + c + '"><th scope="row">' + n + "</th>" + v.map(function (q) { return "<td>" + liczba(q) + "</td>"; }).join("") + "</tr>"; };
+    h += '<div class="k"><h3>Kto korzysta z aplikacji</h3><p class="c">Ile telefonów i komputerów otworzyło aplikację. Każde liczy się raz dziennie.</p><table><thead><tr><td></td><th scope="col">Dziś</th><th scope="col">Wczoraj</th><th scope="col">7 dni</th><th scope="col">30 dni</th></tr></thead><tbody>' + l.map(function (x) { return w(x[0], x[1], x[1][3] ? "" : "zero"); }).join("") + w("Razem", su, "raz") + '</tbody></table><p class="c">' + (WEJ.od ? "Liczymy od " + data(WEJ.od) + ". " : "Jeszcze nikogo nie policzono. ") + 'Kto zagląda codziennie, w 7 dniach liczy się 7 razy.</p><div class="b"><button type="button" class="btn" id="nl">' + (nieLicz() ? "To urządzenie nie jest liczone. Licz je znowu" : "Nie licz tego urządzenia") + "</button></div></div>";
+  }
   if (SAL) { var ok = SAL.filter(function (x) { return x.approved !== false; }), m = plus(-30);
     h += '<div class="k"><h3>Salony</h3>' + dl([["Zatwierdzone", ok.length], ["Czekają na zatwierdzenie", SAL.length - ok.length], ["Nowe w 30 dni", SAL.filter(function (x) { return String(x.created_at || "") >= m; }).length]].concat(Object.keys(KAT).map(function (k) { return [KAT[k], ok.filter(function (x) { return x.category === k; }).length]; }))) + "</div>"; }
-  h += '<div class="k"><h3>Wolne terminy</h3>' + (TER ? dl([["Teraz w aplikacji", TER.n], ["Salony z wolnym terminem", TER.s]]) + '<p class="c">Plik z terminami odświeża się co godzinę w ciągu dnia.</p>' : '<p class="c">Otwórz „Zadania”, żeby je sprawdzić.</p>') + '<div class="b"><a class="btn" href="https://naszlastminute.pl/" target="_blank" rel="noopener">Otwórz Salony</a></div></div>' +
-    '<div class="k"><h3>Kto korzysta z aplikacji</h3><p>Aplikacje ze Słupska i Ustki nie liczą jeszcze wejść. Wymaga to zmiany w bazie danych.</p></div>';
+  h += '<div class="k"><h3>Wolne terminy</h3>' + (TER ? dl([["Teraz w aplikacji", TER.n], ["Salony z wolnym terminem", TER.s]]) + '<p class="c">Plik z terminami odświeża się co godzinę w ciągu dnia.</p>' : '<p class="c">Otwórz „Zadania”, żeby je sprawdzić.</p>') + '<div class="b"><a class="btn" href="https://naszlastminute.pl/" target="_blank" rel="noopener">Otwórz Salony</a></div></div>';
   $("sta").innerHTML = h;
 }
 /* ---- zadania: co zaktualizować ---- */
@@ -211,7 +216,7 @@ function rysKon() {
 var SLUCH = []; function powiedz() { SLUCH.forEach(function (f) { try { f(); } catch (x) { } }); }
 window.PANEL = {
   widok: function () { return ["spr", "zad", "sta", "kon"].indexOf(location.hash.slice(1)) < 0 ? "spr" : location.hash.slice(1); }, nazwa: function (k) { return APKI.filter(function (a) { return a[0] === k; })[0][1]; }, zalezy: ZAL, poZmianie: function (f) { SLUCH.push(f); f(); },
-  stan: function () { var l = zadL(), p = l.filter(pilne); return { gotowe: GOTOWE, gotoweZ: !!KON, sprawdzam: SPRAWDZAM, brakKont: niezalog().map(function (k) { return BAZY[k].n; }), adminS: BAZY.s.admin, bledy: BLEDY, zgl: LISTA.map(function (x) { return { z: x.z, h: x.h }; }), pilne: p, pozniej: l.length - p.length, sal: SAL && SAL.map(function (x) { return x.approved !== false; }), ter: TER, plik: PL, ekran: zEkranu(), wersja: WERSJA, wer: WER, stany: STANY }; }
+  stan: function () { var l = zadL(), p = l.filter(pilne); return { gotowe: GOTOWE, gotoweZ: !!KON, sprawdzam: SPRAWDZAM, brakKont: niezalog().map(function (k) { return BAZY[k].n; }), adminS: BAZY.s.admin, bledy: BLEDY, zgl: LISTA.map(function (x) { return { z: x.z, h: x.h }; }), pilne: p, pozniej: l.length - p.length, sal: SAL && SAL.map(function (x) { return x.approved !== false; }), ter: TER, wej: WEJ, nieLicz: nieLicz(), plik: PL, ekran: zEkranu(), wersja: WERSJA, wer: WER, stany: STANY }; }
 };
 function rysuj() {
   if (!GOTOWE) return; var v = location.hash.slice(1); if (["spr", "zad", "sta", "kon"].indexOf(v) < 0) v = "spr";
@@ -238,7 +243,8 @@ document.addEventListener("click", async function (x) {
   if (b.dataset.kop) { try { await navigator.clipboard.writeText(polec(zadL()[b.dataset.kop])); b.textContent = "Skopiowane. Wklej w rozmowie"; } catch (y) { prompt("Skopiuj:", polec(zadL()[b.dataset.kop])); } return; }
   if (b.dataset.zrob && b.dataset.pew) { try { localStorage.setItem("panel-su-zrobione", JSON.stringify(zrob().concat(b.dataset.zrob))); } catch (y) { } info("Zadanie zdjęte z listy."); rysZad(); plakZ(); return; }
   if (b.id === "dod") return dodaj();
-  if (b.dataset.wy) { for (var k in BAZY) await BAZY[k].sb.auth.signOut({ scope: "local" }); LISTA = []; SAL = null; info("Wylogowano."); return wczytaj(); }
+  if (b.id === "nl") { document.cookie = "lm_nie_licz=1; path=/; SameSite=Lax; Secure; max-age=" + (nieLicz() ? 0 : 34560000) + (/(^|\.)naszlastminute\.pl$/.test(location.hostname) ? "; domain=naszlastminute.pl" : ""); return rysSta(); }
+  if (b.dataset.wy) { for (var k in BAZY) await BAZY[k].sb.auth.signOut({ scope: "local" }); LISTA = []; SAL = WEJ = null; info("Wylogowano."); return wczytaj(); }
   if (b.dataset.i === undefined && !b.dataset.zrob) return;
   var a = b.dataset.zrob ? ["Zrobione"] : LISTA[b.dataset.i].a[b.dataset.j];
   if (!b.dataset.pew) { b.dataset.pew = 1; b.classList.add("pew"); b.textContent = "Na pewno? Dotknij jeszcze raz"; setTimeout(function () { if (b.isConnected && !b.disabled) { delete b.dataset.pew; b.classList.remove("pew"); b.textContent = a[0]; } }, 5000); return; }
